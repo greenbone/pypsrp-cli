@@ -77,7 +77,7 @@ def execute_command(args, client):
     # nb: Do *NOT* sanitize main result, because
     #   - username will likely occur in paths and various file contents
     #   - passwords will occur, if a bad password was chosen
-    #     E.g., if the password is "Admin" and we sanitize any occurance
+    #     E.g., if the password is "Admin" and we sanitize any occurrence
     #     of "Admin", WSC will have a bad time.
     if args.interpreter.lower() == "cmd":
         stdout, stderr, code = client.execute_cmd(args.command)
@@ -111,7 +111,7 @@ def execute_command(args, client):
                 if streams.debug:
                     debug_msgs = [str(e) for e in streams.debug]
                     msg += "Debug Message(s):\n"
-                    msg += debug_msgs
+                    msg += "\n".join(debug_msgs)
                 else:
                     msg += "Unknown cause."
 
@@ -129,7 +129,7 @@ def log_error(error_kind: str):
 
 def main():
     """
-    Executes the command and provides 2 different outputs formout via stdout:
+    Executes the command and provides 2 different output formats via stdout:
 
     Case 1: successful execution:
     stdout == interpreter output; no additional sanitization / cleanup
@@ -137,7 +137,7 @@ def main():
     Case 2: Some form of error
     Case 2a): non-0 exit status when executing the command: Unknown, whether due to interpreter or library
     '''
-    ERRROR IN LIBARRY / INTERPRETER / COMMAND
+    ERROR IN LIBRARY / INTERPRETER / COMMAND
     ------
     UNKNOWN
     ------
@@ -161,7 +161,7 @@ def main():
     # ensures to not fail if CLI version < feed version w.r.t. pypsrp features used
     args, _unrecognised_args = parser.parse_known_args()
 
-    # Minimal check for all mandatory argumnents existence
+    # Minimal check for all mandatory arguments' existence
     if not (
         args.target
         and args.username
